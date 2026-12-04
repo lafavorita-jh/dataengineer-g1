@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  # --- Fuentes BCRP ---
+  - name: stg_bcrp_tc_venta
+    description: "Vista limpia del tipo de cambio interbancario venta (BCRP) en silver"
+    columns:
+      - name: codigo_serie
+        description: "Código de serie oficial del BCRP"
+        data_tests:
+          - not_null
+      - name: indicador_tipo
+        description: "Tipo estandarizado del indicador"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["TC_VENTA"]
+      - name: periodo_crudo
+        description: "Periodo reportado por la serie en texto"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Tipo de cambio venta convertido a numérico (sin 'n.d.')"
+        data_tests:
+          - not_null
+
+  - name: stg_bcrp_tc_compra
+    description: "Vista limpia del tipo de cambio interbancario compra (BCRP) en silver"
+    columns:
+      - name: codigo_serie
+        description: "Código de serie oficial del BCRP"
+        data_tests:
+          - not_null
+      - name: indicador_tipo
+        description: "Tipo estandarizado del indicador"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["TC_COMPRA"]
+      - name: periodo_crudo
+        description: "Periodo reportado por la serie en texto"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Tipo de cambio compra convertido a numérico (sin 'n.d.')"
+        data_tests:
+          - not_null
+
+  - name: stg_bcrp_ipc_indice_lima
+    description: "Vista limpia del índice IPC de Lima Metropolitana (BCRP) en silver"
+    columns:
+      - name: codigo_serie
+        description: "Código de serie oficial del BCRP"
+        data_tests:
+          - not_null
+      - name: indicador_tipo
+        description: "Tipo estandarizado del indicador"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["IPC_INDICE_LIMA"]
+      - name: periodo_crudo
+        description: "Periodo reportado por la serie en texto"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Índice IPC convertido a numérico"
+        data_tests:
+          - not_null
+
+  - name: stg_bcrp_ipc_var_mensual
+    description: "Vista limpia de la variación porcentual mensual del IPC (BCRP) en silver"
+    columns:
+      - name: codigo_serie
+        description: "Código de serie oficial del BCRP"
+        data_tests:
+          - not_null
+      - name: indicador_tipo
+        description: "Tipo estandarizado del indicador"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["INFLACION_MENSUAL"]
+      - name: periodo_crudo
+        description: "Periodo reportado por la serie en texto"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Variación mensual (%) convertida a numérico"
+        data_tests:
+          - not_null
+
+  - name: stg_bcrp_tasa_referencia
+    description: "Vista limpia de la tasa de referencia de política monetaria (BCRP) en silver"
+    columns:
+      - name: codigo_serie
+        description: "Código de serie oficial del BCRP"
+        data_tests:
+          - not_null
+      - name: indicador_tipo
+        description: "Tipo estandarizado del indicador"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["TASA_REFERENCIA"]
+      - name: periodo_crudo
+        description: "Periodo reportado por la serie en texto"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Tasa de referencia (%) convertida a numérico"
+        data_tests:
+          - not_null
+
+  # --- Fuentes Banco Mundial ---
+  - name: stg_wb_crecimiento_pib
+    description: "Vista limpia del crecimiento anual del PIB (% anual) por país y año (Banco Mundial) en silver"
+    columns:
+      - name: pais_iso3
+        description: "Código ISO3 del país (ej. PER, CHL, COL)"
+        data_tests:
+          - not_null
+      - name: codigo_indicador
+        description: "Código de indicador del Banco Mundial"
+        data_tests:
+          - not_null
+      - name: anio
+        description: "Año de la observación"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Crecimiento del PIB (%) en formato numérico"
+        data_tests:
+          - not_null
+
+  - name: stg_wb_inflacion_ipc_anual
+    description: "Vista limpia de la inflación anual del IPC (% anual) por país y año (Banco Mundial) en silver"
+    columns:
+      - name: pais_iso3
+        description: "Código ISO3 del país"
+        data_tests:
+          - not_null
+      - name: codigo_indicador
+        description: "Código de indicador del Banco Mundial"
+        data_tests:
+          - not_null
+      - name: anio
+        description: "Año de la observación"
+        data_tests:
+          - not_null
+      - name: valor
+        description: "Inflación anual (%) en formato numérico"
+        data_tests:
+          - not_null

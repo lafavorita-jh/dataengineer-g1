@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ env_var('DBT_DATABRICKS_CATALOG', 'termometro_economico') }}"
+    schema: "{{ env_var('DBT_RAW_SCHEMA', 'bronze') }}"
+    tables:
+      - name: bcrp_ipc_indice_lima
+        description: "JSON crudo BCRP PN38705PM: Índice de precios Lima Metropolitana (Dic.2021 = 100)"
+      - name: bcrp_ipc_var_mensual
+        description: "JSON crudo BCRP PN01271PM: Variación porcentual mensual del IPC Lima Metropolitana"
+      - name: bcrp_tc_venta
+        description: "JSON crudo BCRP PD04638PD: Tipo de cambio interbancario venta (S/ por US$)"
+      - name: bcrp_tc_compra
+        description: "JSON crudo BCRP PD04637PD: Tipo de cambio interbancario compra (S/ por US$)"
+      - name: bcrp_tasa_referencia
+        description: "JSON crudo BCRP PD04722MM: Tasa de referencia de política monetaria"
+      - name: wb_crecimiento_pib
+        description: "JSON crudo Banco Mundial NY.GDP.MKTP.KD.ZG: Crecimiento del PIB (% anual)"
+      - name: wb_inflacion_ipc_anual
+        description: "JSON crudo Banco Mundial FP.CPI.TOTL.ZG: Inflación IPC (% anual)"

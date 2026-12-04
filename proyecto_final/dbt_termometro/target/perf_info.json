@@ -1,0 +1,51 @@
+{
+    "path_count": 224,
+    "parsed_path_count": 12,
+    "static_analysis_path_count": 10,
+    "static_analysis_parsed_path_count": 10,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.0814366999984486,
+    "load_macros_elapsed": 0.0007960999937495217,
+    "parse_project_elapsed": 0.9877047000045422,
+    "patch_sources_elapsed": 0.029873299994505942,
+    "process_manifest_elapsed": 0.009093800006667152,
+    "load_all_elapsed": 1.375458399998024,
+    "projects": [
+        {
+            "project_name": "termometro_economico",
+            "elapsed": 0.987563599992427,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.3189187999960268,
+                    "parsed_path_count": 10
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.6686229000042658,
+                    "parsed_path_count": 2
+                }
+            ],
+            "parsed_path_count": 12
+        },
+        {
+            "project_name": "dbt_databricks",
+            "elapsed": 0,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt_spark",
+            "elapsed": 0,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0,
+            "parsers": [],
+            "parsed_path_count": 0
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+name: termometro_economico
+version: '1.0.0'
+config-version: 2
+
+profile: termometro_economico
+
+model-paths: [models]
+test-paths: [tests]
+clean-targets: [target, dbt_packages]
+
+models:
+  termometro_economico:
+    staging:
+      +materialized: view
+      +schema: silver
+    marts:
+      +materialized: table
+      +file_format: delta
+      +schema: gold
