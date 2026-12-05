@@ -1,38 +1,79 @@
 # Descripción de proyecto
 Se trabaja el proyecto llamado 'Termómetro económico'
-'El problema: Construye un mini data warehouse con tipo de cambio, inflación y tasa de referencia para ver cómo se mueve la economía del Perú mes a mes, y compárala con la región.'
-'
-Preguntas que podrías responder
+La gerencia de una empresa que elabora ácidos para flotación de minerales trimestralmente renegocia los precios del ácido, cada tres meses se evalúa si es necesario cambiar el precio y para ello la gerencia requiere data del contexto macro de la economía (el precio del producto se pacta en dólares, las materias primas se compra en dólares)
+
+Preguntas a responder 
 • ¿Cómo se movió el dólar en los meses de mayor inflación?	
-• ¿Cuál fue la semana más volátil del tipo de cambio?		Para lograr este objetivo se usará la siguiente serie: https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04637PD/html
+• ¿Cuál fue la semana más volátil del tipo de cambio?
 • ¿Cómo crece el PBI del Perú frente a sus vecinos?
-'
-
-# Iniciación
-Se trabaja con Data Bricks y noteboos en la carpeta llamada 'etl_termometro_economico'
-se trae los datos desde 'estadisticas.bcrp.gob.pe' y 'api.worldbank.org'
 
 
-# Descripción de un proceso de creacicón de proyecto end-to-end (pipe line ELT) para ingeniería de datos.
- ## Extraer de api
-La extracción debe ser a prueba de errores: Tiempo de espera para respuesta, numero de intentos y extracción en bash '1000' en mil.
-Traer todos los datos crudos y guardar el archivo y subirlo a una tabla al cual llegaron.
-Backoff: El tiempo que tiene la API para que responda y cuantos reintentos y cada cuanto tiempo. Siempre se guarda lo que se extrae, en silver se deduplica.
-## Subir a broze, los datos del archivo se suben tal cual llegaron.
-	Sobre Bronze siempre se hace APPEND.
-	Al consultar la Api se debe guardar el Archivo con la respuesta de la Api y guardar con la fecha de consulta 
-## Crear capa Silver
-La capa silver es la transformación, para tranformar usaremos 'dbt', para modularizar y seguir buenas prácticas.  	
-	Se crearán reglas de calidad. (Las reglas de calidad definen lo imposible ya sea por pompletitud, Coherencia, Física. Ejemplo un valor faltante no representa un valor de 'cero', simplemtne de obviarse)
-	Para los que no pasan las reglas de calidad desde bronze a Silver se guardarpan en cuarentena.
-	En silver siepre se hace MERGE. 
-Debe definirse en una columna si el dato proviene de la API o de un archivo de respaldo. 
-## Crear capa Gold.
-	En gold Siempre se hace OVERWRITE.
-Debemos degar Los datos de respaldo en .csv para tenre un respaldo en caso de caida del servicio online.
+
+#  De dónde salen los datos
+
+## Fuentes verificadas
+
+Verifiqué las series contra las APIs. Estas son las que deben quedar en el catálogo:
+
+| Uso | Fuente | Código | Frecuencia | Unidad |
+|---|---|---|---|---|
+| Tipo de cambio interbancario compra | BCRPData | `PD04637PD` | Diaria | S/ por US$ |
+| Tipo de cambio interbancario venta | BCRPData | `PD04638PD` | Diaria | S/ por US$ |
+| Inflación mensual (IPC Lima, var. %) | BCRPData | `PN01271PM` | Mensual | % |
+| Inflación 12 meses (IPC Lima, var. %) | BCRPData | `PN01273PM` | Mensual | % |
+| Tasa de referencia de política monetaria | BCRPData | `PD04722MM` | Mensual | % |
+| Crecimiento anual del PBI real | World Bank | `NY.GDP.MKTP.KD.ZG` | Anual | % |
+| Inflación anual (IPC) | World Bank | `FP.CPI.TOTL.ZG` | Anual | % |
+
+Países del Banco Mundial: `per;chl;col;mex;bra`, rango `2015:2025`.
+
+URLs:
+
+```text
+https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{codigo}/json/{inicio}/{fin}/esp
+https://api.worldbank.org/v2/country/per;chl;col;mex;bra/indicator/{indicador}?format=json&date=2015:2025&per_page=1000&page=1
+```
 
 
-## Criterios generales
-Nota en capas de de visalización solo se da VISTA. 
-Un pipeline sobrevide a la red que falla.
+
+# Arquitectura completa
+
+```text
+  BCRPData (API)          World Bank (API)
+       │                        │
+       └──────────┬─────────────┘
+                  ▼
+     NOTEBOOK 1 · Extracción (E/L)
+     - requests + timeout + reintentos/backoff
+     - valida contrato antes de escribir
+     - guarda JSON en Volume (respaldo)
+     - APPEND en Bronze
+                  │
+                  ▼
+     BRONZE  · Delta append-only
+     JSON crudo + metadatos de auditoría
+                  │
+                  ▼
+     dbt · STAGING (vistas)
+     parsea JSON, fechas en español, "n.d."
+                  │
+                  ▼
+     dbt · SILVER (incremental MERGE)
+     tipado, deduplicado, row_hash, cuarentena
+                  │
+                  ▼
+     dbt · GOLD (tablas, overwrite)
+     modelo estrella + marts que responden preguntas
+                  │
+                  ▼
+     dbt · BI (vistas en español)
+     contrato de consumo para Power BI
+                  │
+                  ▼
+     POWER BI  ──►  Dashboard
+                  │
+                  └── Plan B: CSV exportados al Volume `bi.exports`
+```
+
+
 
