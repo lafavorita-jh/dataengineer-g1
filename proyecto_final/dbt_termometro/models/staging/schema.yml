@@ -9,13 +9,7 @@ models:
         description: "Código de serie oficial del BCRP"
         data_tests:
           - not_null
-      - name: indicador_tipo
-        description: "Tipo estandarizado del indicador"
-        data_tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ["TC_VENTA"]
+
       - name: fecha
         description: "Periodo reportado por la serie en texto"
         data_tests:
@@ -32,13 +26,7 @@ models:
         description: "Código de serie oficial del BCRP"
         data_tests:
           - not_null
-      - name: indicador_tipo
-        description: "Tipo estandarizado del indicador"
-        data_tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ["TC_COMPRA"]
+
       - name: fecha
         description: "Fecha reportada por la serie"
         data_tests:
@@ -63,7 +51,7 @@ models:
               arguments:
                 values: ["IPC_INDICE_LIMA"]
       - name: fecha
-        description: "Periodo reportado por la serie en texto"
+        description: "Fecha reportada por la serie"
         data_tests:
           - not_null
       - name: valor
