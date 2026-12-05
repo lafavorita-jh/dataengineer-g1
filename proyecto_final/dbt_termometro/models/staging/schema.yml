@@ -16,7 +16,7 @@ models:
           - accepted_values:
               arguments:
                 values: ["TC_VENTA"]
-      - name: periodo_crudo
+      - name: fecha
         description: "Periodo reportado por la serie en texto"
         data_tests:
           - not_null
@@ -39,8 +39,8 @@ models:
           - accepted_values:
               arguments:
                 values: ["TC_COMPRA"]
-      - name: periodo_crudo
-        description: "Periodo reportado por la serie en texto"
+      - name: fecha
+        description: "Fecha reportada por la serie"
         data_tests:
           - not_null
       - name: valor
@@ -62,7 +62,7 @@ models:
           - accepted_values:
               arguments:
                 values: ["IPC_INDICE_LIMA"]
-      - name: periodo_crudo
+      - name: fecha
         description: "Periodo reportado por la serie en texto"
         data_tests:
           - not_null
@@ -85,8 +85,8 @@ models:
           - accepted_values:
               arguments:
                 values: ["INFLACION_MENSUAL"]
-      - name: periodo_crudo
-        description: "Periodo reportado por la serie en texto"
+      - name: fecha
+        description: "Fecha reportada por la serie"
         data_tests:
           - not_null
       - name: valor
@@ -108,8 +108,8 @@ models:
           - accepted_values:
               arguments:
                 values: ["TASA_REFERENCIA"]
-      - name: periodo_crudo
-        description: "Periodo reportado por la serie en texto"
+      - name: fecha
+        description: "Fecha reportada por la serie"
         data_tests:
           - not_null
       - name: valor
