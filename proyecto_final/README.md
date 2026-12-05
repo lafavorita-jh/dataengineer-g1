@@ -87,4 +87,9 @@ https://api.worldbank.org/v2/country/per;chl;col;mex;bra/indicator/{indicador}?f
 ```
 
 
+# Como replicar este proyecto
+## Notebooks
+En Databricks en el 'workspace' puede colocar los notebook y ejecutar el 'setup.ipynb' para crear la estructura 'bronze' de los datos
 
+## DBT
+El repositorio 'https://github.com/lafavorita-jh/dataengineer-g1' tiene la carpeta 'proyecto_final/dbt_termometro' se encuentra toda la estructura del bdt para la capa 'silver'(staging) y 'gold'(marts)
