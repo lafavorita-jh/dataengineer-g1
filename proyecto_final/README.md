@@ -1,3 +1,10 @@
+
+## 🎥 Demo del proyecto
+
+[![Ver demostración del proyecto](https://img.youtube.com/vi/kw5xTGt7GS4/hqdefault.jpg)](https://youtu.be/kw5xTGt7GS4)
+
+*Haz clic en la imagen para reproducir el video.*
+
 # El problema
 
 La gerencia de una empresa productora de ácidos para flotación de minerales renegocia sus precios cada trimestre con ventas y compras pactadas en dólares, pero carece de un monitoreo centralizado y recurrente del entorno macroeconómico para decidir si debe ajustar precios.
@@ -93,3 +100,10 @@ En Databricks en el 'workspace' puede colocar los notebook y ejecutar el 'setup.
 
 ## DBT
 El repositorio 'https://github.com/lafavorita-jh/dataengineer-g1' tiene la carpeta 'proyecto_final/dbt_termometro' se encuentra toda la estructura del bdt para la capa 'silver'(staging) y 'gold'(marts)
+## PipeLine en Jobs de data bricks
+Desde Jobs de Data Bricks ejecutamos el Notebook '1_ingesta_bronze' y configuramos la frecuencia semanal ya que gerencia sule revisar estos datos los Miercoles al medio día en reunión. 
+Y para la tranformación de datos configuramos una 'Task dbt' que la conectamos directamente con la carpeta 'proyecto_final/dbt_termometro' en Git hub. 
+
+## Respuesta a las preguntas
+Desde power BI se hace las visualizaciones para que gerencia pueda visualizar la data trabajada y tenga el contexto para analizar las posibilidades de negociación de precios de manera anticipada.
+
