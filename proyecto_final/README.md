@@ -1,13 +1,24 @@
-# Descripción de proyecto
-Se trabaja el proyecto llamado 'Termómetro económico'
-La gerencia de una empresa que elabora ácidos para flotación de minerales trimestralmente renegocia los precios del ácido, cada tres meses se evalúa si es necesario cambiar el precio y para ello la gerencia requiere data del contexto macro de la economía (el precio del producto se pacta en dólares, las materias primas se compra en dólares)
+# El problema
 
-Preguntas a responder 
-• ¿Cómo se movió el dólar en los meses de mayor inflación?	
-• ¿Cuál fue la semana más volátil del tipo de cambio?
-• ¿Cómo crece el PBI del Perú frente a sus vecinos?
+La gerencia de una empresa productora de ácidos para flotación de minerales renegocia sus precios cada trimestre con ventas y compras pactadas en dólares, pero carece de un monitoreo centralizado y recurrente del entorno macroeconómico para decidir si debe ajustar precios.
+
+> **En una frase:** Ayudar a la gerencia a decidir cada trimestre si ajusta el precio de sus ácidos mediante datos macroeconómicos confiables sobre el tipo de cambio, la inflación y el crecimiento regional.
+> 
+> 
+
+#### Preguntas clave a responder
+
+* **Tipo de cambio e inflación:** ¿Cómo se comportó el tipo de cambio interbancario (compra/venta) en los meses de mayor inflación (IPC Lima)?
 
 
+* **Volatilidad cambiaria:** ¿Cuál fue la semana de mayor volatilidad del tipo de cambio y qué magnitud tuvo esa variación?
+
+
+* **Contexto regional:** ¿Cómo ha evolucionado el crecimiento anual del PBI real del Perú frente a sus pares regionales (Chile, Colombia, México y Brasil) en el periodo analizado?
+
+
+
+---
 
 #  De dónde salen los datos
 
